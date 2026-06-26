@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>School Kit Online</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Fredoka One', sans-serif;
+            background: #eef7ff; 
+            padding: 20px;
+            color: #2c3e50;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff6b6b; 
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0px #ffd166; 
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #4a90e2;
+            font-weight: bold;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .item {
+            width: 240px;
+            background: white;
+            border: 3px solid #ff9f43; 
+            border-radius: 20px; 
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 0px #ffd166; 
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .item img {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+
+        .item p {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 5px 0;
+            color: #10ac84; 
+        }
+
+        .price-tag {
+            color: #ff6b6b;
+            font-weight: 900;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .quantity-container {
+            background: #f7f9fc;
+            padding: 8px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #576574;
+        }
+
+        input[type="number"] {
+            width: 55px;
+            padding: 6px;
+            text-align: center;
+            border: 2px solid #10ac84;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #2c3e50;
+            background: #fff;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            background: #e3fcef;
+        }
+
+        .controls {
+            text-align: center;
+            margin-top: 35px;
+            background: white;
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 25px;
+            border-radius: 24px;
+            border: 3px dashed #4a90e2; 
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .controls label {
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+
+        select {
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 2px solid #4a90e2;
+            font-size: 1rem;
+            font-family: inherit;
+            margin-top: 10px;
+            width: 85%;
+            color: #2c3e50;
+            background-color: #fff;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: #ffd166; 
+            color: #2c3e50;
+            border: 3px solid #2c3e50;
+            border-radius: 50px; 
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: inherit;
+            width: 85%;
+            box-shadow: 0 5px 0px #2c3e50;
+            transition: all 0.1s ease;
+        }
+
+        button:hover {
+            background: #ffca4a;
+        }
+
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0px #2c3e50;
+        }
+
+        #totalPrice {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            text-align: left;
+            background: #10ac84; 
+            color: white;
+            padding: 22px;
+            width: 360px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(16, 172, 132, 0.3);
+            line-height: 1.7;
+            position: relative;
+        }
+
+        #totalPrice strong {
+            display: block;
+            border-top: 2px dashed rgba(255, 255, 255, 0.5);
+            margin-top: 10px;
+            padding-top: 10px;
+            font-size: 1.3rem;
+            color: #ffd166; 
+        }
+    </style>
+</head>
+
+<body>
+    <h1> School Kit Online </h1>
+
+    <div class="menu">
+        <div class="item">
+            <img src="notebook.jpg" alt="Notebook Bundle">
+            <p>Notebook Pack</p>
+            <span class="price-tag">₱200.00</span>
+            <div class="quantity-container">
+                Pack Qty: <input type="number" id="qty-notebooks" value="0" min="0">
+            </div>
+        </div>
+        <div class="item">
+            <img src="coloringkit.jpg" alt="Art & Coloring Kit">
+            <p>Art & Coloring Kit</p>
+            <span class="price-tag">₱150.00</span>
+            <div class="quantity-container">
+                Kit Qty: <input type="number" id="qty-artkit" value="0" min="0">
+            </div>
+        </div>
+        <div class="item">
+            <img src="backpack.jpg" alt="Student Backpack">
+            <p>Student Backpack</p>
+            <span class="price-tag">₱500.00</span>
+            <div class="quantity-container">
+                Bag Qty: <input type="number" id="qty-backpack" value="0" min="0">
+            </div>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <label><strong> Select Student Subsidy Voucher</strong></label>
+        <br>
+        <select id="discount">
+            <option value="0">No Voucher (Standard Price)</option>
+            <option value="0.25">Public School Voucher (25% Off)</option>
+            <option value="0.20">Working Student Grant (20% Off)</option>
+            <option value="0.15">Teacher's Dependent Discount (15% Off)</option>
+        </select>
+        <br>
+        <button onclick="calculateOrder()">Calculate Total</button>
+    </div>
+
+    <p id="totalPrice">
+        Voucher Deducted: ₱0.00<br>
+        SubTotal: ₱0.00<br>
+        <strong>Total Price: ₱0.00</strong>
+    </p>
+
+    <script>
+        function calculateOrder() {
+            const prices = {
+                notebooks: 200,
+                artkit: 150,
+                backpack: 500
+            };
+            
+            const qtyNotebooks = parseInt(document.getElementById("qty-notebooks").value) || 0;
+            const qtyArtKit = parseInt(document.getElementById("qty-artkit").value) || 0;
+            const qtyBackpack = parseInt(document.getElementById("qty-backpack").value) || 0;
+            
+            const subtotal = (qtyNotebooks * prices.notebooks) +
+                             (qtyArtKit * prices.artkit) +
+                             (qtyBackpack * prices.backpack);
+                             
+            const discountRate = parseFloat(document.getElementById("discount").value);
+            const discount = subtotal * discountRate;
+            const total = subtotal - discount;
+            
+            document.getElementById("totalPrice").innerHTML = `
+                Voucher Deducted: ₱${discount.toFixed(2)}<br>
+                SubTotal: ₱${subtotal.toFixed(2)}<br>
+                <strong>Total Price: ₱${total.toFixed(2)}</strong>
+            `;
+        }
+        
+        document.getElementById("qty-notebooks").addEventListener("input", calculateOrder);
+        document.getElementById("qty-artkit").addEventListener("input", calculateOrder);
+        document.getElementById("qty-backpack").addEventListener("input", calculateOrder);
+        document.getElementById("discount").addEventListener("change", calculateOrder);
+        
+        calculateOrder();
+    </script>
+</body>
+</html>
